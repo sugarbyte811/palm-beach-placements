@@ -67,6 +67,7 @@ nav {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 .logo-icon svg {
   width: 36px;
@@ -138,6 +139,7 @@ nav {
     transition: color 0.2s;
     position: relative;
     padding-bottom: 3px;
+    white-space: nowrap;
   }
   .nav-links a::after {
     content: '';
@@ -174,7 +176,7 @@ nav {
   transition: max-height 0.35s ease, padding 0.35s ease;
 }
 .mobile-nav.open {
-  max-height: 300px;
+  max-height: 480px;
   padding: 12px 0;
 }
 .mobile-nav a {
@@ -1150,6 +1152,25 @@ footer a { color: var(--gold-light); text-decoration: none; }
   .mabonx-synthesis p { font-size: 17px; }
 }
 
+/* The added tab keeps the original type size once the row fits.
+   Narrower desktop windows use a slightly tighter rhythm, and the
+   existing menu button takes over when the wordmark would collide. */
+@media (min-width: 1000px) and (max-width: 1279px) {
+  nav { padding: 16px 3%; }
+  .nav-links { gap: 14px; }
+  .nav-links a { font-size: 10.5px; letter-spacing: 1px; }
+}
+@media (min-width: 1280px) and (max-width: 1399px) {
+  nav { padding: 18px 4%; }
+  .nav-links { gap: 26px; }
+  .nav-links a { letter-spacing: 1.5px; }
+}
+@media (max-width: 999px) {
+  .nav-links { display: none !important; }
+  .hamburger { display: flex !important; }
+  .mobile-nav { display: flex !important; }
+}
+
 </style>
 </head>
 <body>
@@ -1180,6 +1201,7 @@ footer a { color: var(--gold-light); text-decoration: none; }
       <a href="#how">How It Works</a>
       <a href="#industries">Industries</a>
       <a href="#mabonx">Mabonx</a>
+      <a href="assessments.html">Additional Assessments</a>
       <a href="#pricing">Pricing</a>
       <a href="#team">Meet the Team</a>
       <a href="#contact">Contact</a>
@@ -1191,6 +1213,7 @@ footer a { color: var(--gold-light); text-decoration: none; }
     <div class="mobile-nav" id="mobileNav">
       <a href="#how" onclick="document.getElementById('mobileNav').classList.remove('open'); document.querySelector('.hamburger').classList.remove('active')">How It Works</a>
       <a href="#industries" onclick="document.getElementById('mobileNav').classList.remove('open'); document.querySelector('.hamburger').classList.remove('active')">Industries</a>
+      <a href="assessments.html" onclick="document.getElementById('mobileNav').classList.remove('open'); document.querySelector('.hamburger').classList.remove('active')">Additional Assessments</a>
       <a href="#pricing" onclick="document.getElementById('mobileNav').classList.remove('open'); document.querySelector('.hamburger').classList.remove('active')">Pricing</a>
       <a href="#team" onclick="document.getElementById('mobileNav').classList.remove('open'); document.querySelector('.hamburger').classList.remove('active')">Meet the Team</a>
       <a href="#contact" onclick="document.getElementById('mobileNav').classList.remove('open'); document.querySelector('.hamburger').classList.remove('active')">Contact</a>
