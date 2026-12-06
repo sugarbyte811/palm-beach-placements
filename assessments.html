@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Additional Assessments | Palm Beach Placements</title>
-<meta name="description" content="Additional career assessments from Palm Beach Placements, starting with the Mabonx Future Human Index.">
+<meta name="description" content="Additional career assessments from Palm Beach Placements, including a custom client sample and the Mabonx Future Human Index.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Montserrat:wght@300;400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
@@ -258,6 +258,8 @@ main { position: relative; z-index: 1; }
   width: 100%;
   max-width: 560px;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
   background: var(--white);
   border: 1px solid rgba(196,164,74,0.15);
   border-radius: 20px;
@@ -296,8 +298,24 @@ main { position: relative; z-index: 1; }
   height: 2px;
   background: linear-gradient(90deg, var(--gold), var(--gold-light));
   border-radius: 2px;
-  margin: 22px 0 22px;
+  margin: auto 0 22px;
 }
+.assessment-invite {
+  text-align: center;
+  max-width: 560px;
+  margin: 40px auto 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+.assessment-invite a {
+  color: #96712c;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(150,113,44,0.45);
+}
+.assessment-invite a:hover { color: var(--text-dark); }
 .assessment-btn {
   display: inline-block;
   max-width: 100%;
@@ -423,10 +441,10 @@ footer a { color: var(--gold-light); text-decoration: none; }
     </div>
   </nav>
   <div class="page-hero-content">
-    <div class="section-eyebrow">For Candidates</div>
+    <div class="section-eyebrow">For Teams and Candidates</div>
     <h1 id="assessments-heading">Additional Assessments</h1>
     <div class="hero-ornament">✦ ✦ ✦</div>
-    <p class="tagline">A home for the assessments that sit beside the Mabonx profile. Take the Future Human Index today. Others will be added here.</p>
+    <p class="tagline">A home for the assessments that sit beside the Mabonx profile. Try a custom client sample, or take the Future Human Index.</p>
   </div>
 </header>
 <div class="hero-fade"></div>
@@ -436,6 +454,14 @@ footer a { color: var(--gold-light); text-decoration: none; }
     <!-- To add an assessment, duplicate an article.assessment-card inside .assessment-list. -->
     <div class="assessment-list">
       <article class="assessment-card">
+        <div class="assessment-kicker">Custom Build Example</div>
+        <h2>Custom Client Assessment (Sample)</h2>
+        <p>A custom assessment we designed for a client to profile their ideal hire. Try the demo and see what we can build for your team.</p>
+        <div class="card-rule"></div>
+        <a class="assessment-btn" href="https://client-profile-8do0.onrender.com" target="_blank" rel="noopener">Try the Sample</a>
+        <p class="assessment-note">Opens in a new tab.</p>
+      </article>
+      <article class="assessment-card">
         <div class="assessment-kicker">Career Skills Assessment</div>
         <h2>Mabonx Future Human Index</h2>
         <p>The Future Human Index is a career skills assessment that meets you where you are. Pick your current job title from a dropdown or upload a resume, then answer 10 questions. You receive a report on your AI exposure and human strengths, 10 existing career matches, 5 emerging career matches, and a 30, 90 and 180 day plan.</p>
@@ -444,6 +470,7 @@ footer a { color: var(--gold-light); text-decoration: none; }
         <p class="assessment-note">Opens in a new tab.</p>
       </article>
     </div>
+    <p class="assessment-invite">Want a custom assessment built for your company? <a href="index.html#contact">Tell us about your team</a>.</p>
   </section>
 </main>
 
