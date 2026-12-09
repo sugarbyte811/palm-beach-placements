@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Additional Assessments | Palm Beach Placements</title>
+<meta name="description" content="Additional assessments from Palm Beach Placements, including a custom client sample, the Mabonx Self Discovery profile and the Future Human Index.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Montserrat:wght@300;400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #d9b36a;
+  --gold-light: #e4c583;
+  --gold-pale: #e8d5a8;
+  --tan: #d8c6a8;
+  --cream: #fdf6f0;
+  --white: #ffffff;
+  --text-dark: #2a1a20;
+  --text-body: #3d2e33;
+  --text-muted: #7a6b70;
+  --pink-deep: #3d1c2a;
+  --maroon: #4a2828;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-body);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-hero {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  background: #1a0f14;
+}
+.page-hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url('hero-bg.png') center 28% / cover no-repeat;
+  z-index: 0;
+}
+.page-hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center 40%, rgba(8,4,6,0.62) 0%, rgba(8,4,6,0.4) 50%, rgba(8,4,6,0.22) 100%),
+    linear-gradient(to bottom, rgba(8,4,6,0.5) 0%, rgba(8,4,6,0.28) 42%, rgba(8,4,6,0.55) 100%);
+}
+
+nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 6%;
+}
+a.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  text-decoration: none;
+  color: inherit;
+}
+.logo-icon svg { width: 36px; height: 36px; }
+.logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #fff;
+  line-height: 1.4;
+}
+.logo-text .sub {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  letter-spacing: 3.5px;
+  font-size: 9px;
+  display: block;
+  color: var(--tan);
+}
+.hamburger {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  padding: 0;
+}
+.hamburger span {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background: #fff;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+.hamburger.active span:nth-child(1) { transform: translateY(3.25px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-3.25px) rotate(-45deg); }
+
+.nav-links { display: none; }
+@media (min-width: 769px) {
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    align-items: center;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.88);
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+    padding-bottom: 3px;
+    white-space: nowrap;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold-light);
+    transition: width 0.25s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-links a[aria-current="page"] { color: var(--gold-light); }
+  .nav-links a[aria-current="page"]::after { width: 100%; }
+  .hamburger { display: none; }
+  .mobile-nav { display: none !important; }
+}
+
+.mobile-nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(8,5,12,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(201,162,75,0.2);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.35s ease;
+}
+.mobile-nav.open {
+  max-height: 480px;
+  padding: 12px 0;
+}
+.mobile-nav a {
+  color: #fff;
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 14px 6%;
+  transition: background 0.2s;
+}
+.mobile-nav a:hover,
+.mobile-nav a[aria-current="page"] {
+  background: rgba(217,179,106,0.1);
+  color: var(--gold-light);
+}
+
+.page-hero-content {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  padding: 28px 8% 64px;
+}
+.page-hero .section-eyebrow { color: var(--gold-light); }
+.page-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 5.4vw, 52px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #fff;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+}
+.hero-ornament {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 10px;
+  margin: 10px 0 18px;
+  opacity: 0.5;
+}
+.page-hero .tagline {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.88);
+  line-height: 1.75;
+  max-width: 640px;
+  margin: 0 auto;
+  text-shadow: 0 1px 10px rgba(0,0,0,0.3);
+}
+
+.hero-fade {
+  position: relative;
+  z-index: 2;
+  height: 60px;
+  background: linear-gradient(180deg, transparent, var(--cream));
+}
+
+.section-eyebrow {
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+main { position: relative; z-index: 1; }
+.assessments { padding: 28px 6% 88px; }
+
+/* Duplicate an article inside this list to add another assessment.
+   Cards wrap onto a new row once the row is full. */
+.assessment-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 22px;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+.assessment-card {
+  flex: 1 1 300px;
+  width: 100%;
+  max-width: 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid rgba(196,164,74,0.15);
+  border-radius: 20px;
+  padding: 36px 34px 32px;
+  box-shadow: 0 12px 40px rgba(61,28,42,0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.assessment-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(61,28,42,0.1);
+}
+.assessment-kicker {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.assessment-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.25;
+  margin-bottom: 14px;
+}
+.assessment-card p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text-body);
+}
+.card-rule {
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  border-radius: 2px;
+  margin: auto 0 22px;
+}
+.assessment-invite {
+  text-align: center;
+  max-width: 560px;
+  margin: 40px auto 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+.assessment-invite a {
+  color: #96712c;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(150,113,44,0.45);
+}
+.assessment-invite a:hover { color: var(--text-dark); }
+.assessment-btn {
+  display: inline-block;
+  max-width: 100%;
+  padding: 16px 28px;
+  background: var(--gold);
+  color: #2a1a20;
+  border-radius: 40px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  line-height: 1.45;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.assessment-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(217,179,106,0.32);
+  background: var(--gold-light);
+}
+.assessment-note {
+  margin-top: 14px;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  color: var(--text-muted);
+}
+a.logo:focus-visible,
+.nav-links a:focus-visible,
+.mobile-nav a:focus-visible,
+.assessment-btn:focus-visible,
+.hamburger:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+footer {
+  background: var(--pink-deep);
+  color: rgba(255,255,255,0.45);
+  padding: 36px 6%;
+  text-align: center;
+}
+footer .f-logo {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold-pale);
+  margin-bottom: 10px;
+}
+footer p { font-size: 12px; line-height: 1.8; }
+footer a { color: var(--gold-light); text-decoration: none; }
+
+@media (min-width: 1000px) and (max-width: 1279px) {
+  nav { padding: 16px 3%; }
+  .nav-links { gap: 14px; }
+  .nav-links a { font-size: 10.5px; letter-spacing: 1px; }
+}
+@media (min-width: 1280px) and (max-width: 1399px) {
+  nav { padding: 18px 4%; }
+  .nav-links { gap: 26px; }
+  .nav-links a { letter-spacing: 1.5px; }
+}
+@media (max-width: 999px) {
+  .nav-links { display: none !important; }
+  .hamburger { display: flex !important; }
+  .mobile-nav { display: flex !important; }
+}
+@media (max-width: 768px) {
+  nav { padding: 14px 4%; }
+  .page-hero h1 { font-size: 34px; }
+  .page-hero .tagline { font-size: 14px; }
+  .page-hero-content { padding: 18px 7% 48px; }
+  .assessments { padding: 12px 6% 72px; }
+  .assessment-card { padding: 28px 22px 26px; }
+  .assessment-card h2 { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+<header class="page-hero">
+  <div class="page-hero-bg"></div>
+  <nav>
+    <a class="logo" href="index.html">
+      <div class="logo-icon">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="18" y1="34" x2="18" y2="14" stroke="#d9b36a" stroke-width="1.5"/>
+          <path d="M18 14 C15 8, 8 6, 4 8" stroke="#d9b36a" stroke-width="1.2" fill="none"/>
+          <path d="M18 14 C21 8, 28 6, 32 8" stroke="#d9b36a" stroke-width="1.2" fill="none"/>
+          <path d="M18 14 C16 6, 12 2, 8 1" stroke="#d9b36a" stroke-width="1.2" fill="none"/>
+          <path d="M18 14 C20 6, 24 2, 28 1" stroke="#d9b36a" stroke-width="1.2" fill="none"/>
+          <path d="M18 14 C17 5, 16 1, 14 0" stroke="#d9b36a" stroke-width="1" fill="none"/>
+          <path d="M18 14 C19 5, 20 1, 22 0" stroke="#d9b36a" stroke-width="1" fill="none"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        PALM BEACH<br>
+        <span class="sub">PLACEMENTS</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html#how">How It Works</a>
+      <a href="index.html#industries">Industries</a>
+      <a href="index.html#mabonx">Mabonx</a>
+      <a href="assessments.html" aria-current="page">Additional Assessments</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#team">Meet the Team</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <button class="hamburger" aria-label="Menu" onclick="document.getElementById('mobileNav').classList.toggle('open'); this.classList.toggle('active')">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html#how" onclick="document.getElementById('mobileNav').classList.remove('open'); document.querySelector('.hamburger').classList.remove('active')">How It Works</a>
+      <a href="index.html#industries" onclick="document.getElementById('mobileNav').classList.remove('open'); document.querySelector('.hamburger').classList.remove('active')">Industries</a>
+      <a href="assessments.html" aria-current="page" onclick="document.getElementById('mobileNav').classList.remove('open'); document.querySelector('.hamburger').classList.remove('active')">Additional Assessments</a>
+      <a href="index.html#pricing" onclick="document.getElementById('mobileNav').classList.remove('open'); document.querySelector('.hamburger').classList.remove('active')">Pricing</a>
+      <a href="index.html#team" onclick="document.getElementById('mobileNav').classList.remove('open'); document.querySelector('.hamburger').classList.remove('active')">Meet the Team</a>
+      <a href="index.html#contact" onclick="document.getElementById('mobileNav').classList.remove('open'); document.querySelector('.hamburger').classList.remove('active')">Contact</a>
+    </div>
+  </nav>
+  <div class="page-hero-content">
+    <div class="section-eyebrow">For Businesses and Candidates</div>
+    <h1 id="assessments-heading">Additional Assessments</h1>
+    <div class="hero-ornament">✦ ✦ ✦</div>
+    <p class="tagline">A home for profiles and assessments from Palm Beach Placements. Try a custom client sample, the Mabonx profile, or the Future Human Index.</p>
+  </div>
+</header>
+<div class="hero-fade"></div>
+
+<main>
+  <section class="assessments" aria-labelledby="assessments-heading">
+    <!-- To add an assessment, duplicate an article.assessment-card inside .assessment-list. -->
+    <div class="assessment-list">
+      <article class="assessment-card">
+        <div class="assessment-kicker">Custom Build Example</div>
+        <h2>Custom Client Assessment (Sample)</h2>
+        <p>A custom assessment we designed for a matchmaking service. It profiles members' personality, values and relationship style to power better compatibility matches. Try the demo and see what we can build for your business.</p>
+        <div class="card-rule"></div>
+        <a class="assessment-btn" href="https://client-profile-8do0.onrender.com" target="_blank" rel="noopener">Try the Sample</a>
+        <p class="assessment-note">Opens in a new tab.</p>
+      </article>
+      <article class="assessment-card">
+        <div class="assessment-kicker">Behavioural Profile</div>
+        <h2>Mabonx Self Discovery</h2>
+        <p>A behavioural profile that reveals your natural strengths, work style, motivations and what environments you thrive in.</p>
+        <div class="card-rule"></div>
+        <a class="assessment-btn" href="https://candidate-assessment-u6nm.onrender.com" target="_blank" rel="noopener">Take the Mabonx Profile</a>
+        <p class="assessment-note">Opens in a new tab.</p>
+      </article>
+      <article class="assessment-card">
+        <div class="assessment-kicker">Career Skills Assessment</div>
+        <h2>Mabonx Future Human Index</h2>
+        <p>The Future Human Index is a career skills assessment that meets you where you are. Pick your current job title from a dropdown or upload a resume, then answer 10 questions. You receive a report on your AI exposure and human strengths, 10 existing career matches, 5 emerging career matches, and a 30, 90 and 180 day plan.</p>
+        <div class="card-rule"></div>
+        <a class="assessment-btn" href="https://future-human-index.onrender.com" target="_blank" rel="noopener">Take the Future Human Index</a>
+        <p class="assessment-note">Opens in a new tab.</p>
+      </article>
+    </div>
+    <p class="assessment-invite">Want a custom assessment for your business? <a href="index.html#contact">Get in touch</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="f-logo">Palm Beach Placements</div>
+  <p>Elite Sales Recruiting &middot; South Florida & Nationwide<br>
+  &copy; 2026 Sugarbyte LLC. All rights reserved.<br>
+  <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Service</a></p>
+</footer>
+
+</body>
+</html>
